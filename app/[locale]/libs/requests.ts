@@ -1,13 +1,14 @@
 import { Transaction } from "../types/transaction";
 import { IAuth } from "../types/user";
 
-const BASE_URL = `http://localhost:3000/api`;
+// Use relative API base path for Next.js (works locally and in deploy)
+const BASE_URL = "/api";
 
 export async function login(
   email: string,
   password: string
 ): Promise<IAuth & { message?: string }> {
-  const response = await fetch(BASE_URL + "/auth/login", {
+  const response = await fetch(`${BASE_URL}/auth/login`, {
     method: "POST",
     body: JSON.stringify({ email, password }),
     headers: {
@@ -24,10 +25,12 @@ export async function register(
   username: string,
   confirmationPassword: string
 ): Promise<IAuth & { message?: string }> {
-  const response = await fetch('/api/auth/register', {
+  const response = await fetch(`${BASE_URL}/auth/register`, {
     method: "POST",
     body: JSON.stringify({ email, password, username, confirmationPassword }),
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+    },
   });
   return await response.json();
 }
@@ -35,7 +38,7 @@ export async function register(
 export const getTransactions = async (
   token?: string
 ): Promise<Transaction[] & { message?: string }> => {
-  const response = await fetch(BASE_URL + "/transaction", {
+  const response = await fetch(`${BASE_URL}/transaction`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -50,7 +53,7 @@ export const createTransaction = async (
   startDate: Date,
   token?: string
 ): Promise<Transaction & { message?: string }> => {
-  const response = await fetch(BASE_URL + "/transaction", {
+  const response = await fetch(`${BASE_URL}/transaction`, {
     method: "POST",
     body: JSON.stringify({ name, amount, startDate }),
     headers: {
@@ -66,7 +69,7 @@ export const deleteTransaction = async (
   id: string,
   token?: string
 ): Promise<Transaction & { message?: string }> => {
-  const response = await fetch(BASE_URL + "/transaction/" + id, {
+  const response = await fetch(`${BASE_URL}/transaction/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,
