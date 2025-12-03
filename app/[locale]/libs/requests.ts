@@ -1,7 +1,7 @@
 import { Transaction } from "../types/transaction";
 import { IAuth } from "../types/user";
 
-const BASE_URL = `http://localhost:3000/api/`;
+const BASE_URL = `http://localhost:3000/api`;
 
 export async function login(
   email: string,
@@ -24,20 +24,12 @@ export async function register(
   username: string,
   confirmationPassword: string
 ): Promise<IAuth & { message?: string }> {
-  const response = await fetch(BASE_URL + "/auth/register", {
+  const response = await fetch('/api/auth/register', {
     method: "POST",
-    body: JSON.stringify({
-      email,
-      password,
-      username,
-      confirmationPassword,
-    }),
-    headers: {
-      "Content-Type": "application/json",
-    },
+    body: JSON.stringify({ email, password, username, confirmationPassword }),
+    headers: { "Content-Type": "application/json" },
   });
-  const data = await response.json();
-  return data;
+  return await response.json();
 }
 
 export const getTransactions = async (
