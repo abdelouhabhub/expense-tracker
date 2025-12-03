@@ -1,8 +1,19 @@
 import { Transaction } from "../types/transaction";
 import { IAuth } from "../types/user";
 
-// Use relative API base path for Next.js (works locally and in deploy)
-const BASE_URL = "/api";
+const getBaseUrl = () => {
+  if (typeof window !== 'undefined') {
+    // في الـ browser
+    return '/api';
+  }
+  // في الـ server
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}/api`;
+  }
+  return 'http://localhost:3000/api';
+};
+
+const BASE_URL = getBaseUrl();
 
 export async function login(
   email: string,
